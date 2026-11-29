@@ -119,7 +119,12 @@ export async function postMessage(series: SeriesDoc, access: RoomAccess, text: s
     series: series._id,
     authorType: access.kind,
     team: access.kind === "team" ? access.teamId : null,
-    authorName: access.kind === "staff" ? `Árbitro · ${access.name}` : access.name,
+    authorName:
+      access.kind === "staff"
+        ? `Árbitro · ${access.name}`
+        : access.playerName
+          ? `${access.name} · ${access.playerName}`.slice(0, 60)
+          : access.name,
     text: body,
     hasImage: !!image,
     image: image ? { data: Buffer.from(await image.arrayBuffer()), contentType: image.type } : null,

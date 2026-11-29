@@ -5,6 +5,9 @@ import { file, runAction, str, type ActionResult } from "@/lib/action-result";
 import { parseRegistrationForm } from "@/lib/registration-form";
 import { checkTeamCode, reportResult, submitBans } from "@/lib/services/room";
 import { createTeamSession, destroyTeamSession, loadSeriesWithAccess } from "@/lib/team-session";
+import { getCurrentPlayer } from "@/lib/player-session";
+import { linkPlayerToTeam } from "@/lib/services/players";
+import { attachSquadToTeam } from "@/lib/services/squads";
 import { UserError } from "@/lib/services/tx";
 import { redirect } from "next/navigation";
 import {
@@ -26,7 +29,17 @@ export async function registerTeamAction(
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "unknown";
   return runAction(async () => {
     const input = parseRegistrationForm(form, teamSize);
-    return submitRegistration(slug, input, file(form, "logo"), ip);
+    const result = await submitRegistration(slug, input, file(form, "logo"), ip);
+    const player = await getCurrentPlayer();
+    if (player) {
+      const found = await findTeamByToken(result.token);
+      if (found) {
+        await linkPlayerToTeam(player.id, String(found.team._id));
+        const squadId = str(form, "squadId");
+        if (squadId) await attachSquadToTeam(player.id, squadId, String(found.team._id));
+      }
+    }
+    return result;
   });
 }
 
@@ -51,6 +64,8 @@ export async function teamLoginAction(_prev: ActionResult | null, form: FormData
   const result = await runAction(async () => {
     const teamId = await checkTeamCode(str(form, "tournamentId"), str(form, "code"));
     await createTeamSession(teamId);
+    const player = await getCurrentPlayer();
+    if (player) await linkPlayerToTeam(player.id, teamId);
     return teamId;
   }, "¡Listo! Entraste con tu equipo.");
   // Solo rutas internas del sitio.
@@ -64,6 +79,8 @@ export async function enterWithTokenAction(form: FormData) {
   const found = await findTeamByToken(str(form, "token"));
   if (!found || found.team.registrationStatus !== "approved") redirect("/");
   await createTeamSession(String(found.team._id));
+  const player = await getCurrentPlayer();
+  if (player) await linkPlayerToTeam(player.id, String(found.team._id));
   redirect(`/torneos/${found.tournament.slug}/mi-equipo`);
 }
 

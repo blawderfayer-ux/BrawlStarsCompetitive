@@ -14,6 +14,7 @@ export const DEFAULT_OG_IMAGE = "/img/og-default.jpg";
  */
 const OG_FOR_POSTER: Record<string, string> = {
   "/img/afiche-pixel.webp": "/img/og-pixel.jpg",
+  "/img/afiche-torneo-ficct.webp": "/img/og-torneo-ficct.jpg",
 };
 
 export function ogImageFor(posterUrl: string | null | undefined) {

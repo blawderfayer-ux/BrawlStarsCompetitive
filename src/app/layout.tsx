@@ -3,6 +3,8 @@ import { Archivo, Lilita_One, Oswald } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { DEFAULT_OG_IMAGE, siteUrl } from "@/lib/site";
+import { PlayerAvatar } from "@/components/player-avatar";
+import { getCurrentPlayer } from "@/lib/player-session";
 import { getTeamSession } from "@/lib/team-session";
 import "./globals.css";
 
@@ -40,7 +42,7 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // Si el jugador ya entró con el código de su equipo, el botón "Mi equipo" queda siempre a mano.
-  const team = await getTeamSession();
+  const [team, player] = await Promise.all([getTeamSession(), getCurrentPlayer()]);
   return (
     <html lang="es" className={`${title.variable} ${display.variable} ${body.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col font-sans font-medium">
@@ -66,15 +68,28 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   Mi equipo
                 </Link>
               ) : null}
-              <Link href="/torneos" className={team ? "hidden hover:text-paper min-[420px]:inline" : "hover:text-paper"}>
+              <Link href="/torneos" className={team ? "hidden hover:text-paper min-[460px]:inline" : "hidden hover:text-paper min-[360px]:inline"}>
                 Torneos
               </Link>
-              <Link href="/ranking" className={team ? "hidden hover:text-paper sm:inline" : "hidden hover:text-paper min-[400px]:inline"}>
+              <Link href="/ranking" className={team ? "hidden hover:text-paper sm:inline" : "hidden hover:text-paper min-[480px]:inline"}>
                 Ranking
               </Link>
-              <Link href="/como-jugar" className="hidden hover:text-paper sm:inline">
+              <Link href="/como-jugar" className="hidden hover:text-paper md:inline">
                 Ayuda
               </Link>
+              {player ? (
+                <Link href="/perfil" className="flex items-center gap-2 hover:text-paper" aria-label="Mi perfil">
+                  <PlayerAvatar name={player.displayName} picture={player.picture} size={30} />
+                  <span className="hidden max-w-[110px] truncate text-paper lg:inline">{player.displayName}</span>
+                </Link>
+              ) : (
+                <Link
+                  href="/entrar"
+                  className="whitespace-nowrap border-2 border-paper/60 px-2.5 py-0.5 text-paper transition-colors hover:border-brand hover:bg-brand"
+                >
+                  Entrar
+                </Link>
+              )}
             </nav>
           </div>
         </header>
@@ -105,6 +120,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href="/torneos" className="hover:text-paper">Torneos</Link>
                 <Link href="/ranking" className="hover:text-paper">Ranking</Link>
                 <Link href="/como-jugar" className="hover:text-paper">Cómo jugar</Link>
+                <Link href={player ? "/perfil" : "/entrar"} className="hover:text-paper">{player ? "Mi perfil" : "Entrar"}</Link>
+                <Link href="/escuadra" className="hover:text-paper">Mi escuadra</Link>
                 <Link href="/admin" className="hover:text-paper">Organizadores</Link>
               </nav>
             </div>

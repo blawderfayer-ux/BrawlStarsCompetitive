@@ -5,11 +5,14 @@ import { cookies } from "next/headers";
 import { cache } from "react";
 import { getCurrentUser } from "./auth";
 import { connectDB } from "./db";
+import { getCurrentPlayer } from "./player-session";
+import { listPlayerTeams } from "./services/players";
 import { Series, Team, Tournament } from "@/models";
 
 /**
- * Los jugadores no tienen cuenta: el capitán entra con el código de 6 caracteres de su equipo
- * y queda una cookie firmada que dice "soy del equipo X". Con eso puede usar la sala de su partida.
+ * Dos formas de "ser" un equipo:
+ *  1) Código de 6 caracteres (o enlace privado): queda una cookie firmada "soy del equipo X".
+ *  2) Cuenta de jugador (login con Google) vinculada al equipo: entra directo, sin código.
  */
 const TEAM_COOKIE = "bt_team";
 const DAYS = 3;
@@ -45,7 +48,8 @@ export interface TeamSession {
   name: string;
 }
 
-export const getTeamSession = cache(async (): Promise<TeamSession | null> => {
+/** Equipo de la cookie de código (si existe y sigue aprobado). */
+const getCodeTeamSession = cache(async (): Promise<TeamSession | null> => {
   const token = (await cookies()).get(TEAM_COOKIE)?.value;
   if (!token) return null;
   try {
@@ -62,19 +66,45 @@ export const getTeamSession = cache(async (): Promise<TeamSession | null> => {
   }
 });
 
+/** Equipos APROBADOS vinculados a la cuenta del jugador logueado (del torneo más activo primero). */
+export const getPlayerTeamSessions = cache(async (): Promise<TeamSession[]> => {
+  const player = await getCurrentPlayer();
+  if (!player) return [];
+  const teams = await listPlayerTeams(player.id);
+  return teams
+    .filter((t) => t.registrationStatus === "approved")
+    .map((t) => ({ teamId: t.teamId, tournamentId: t.tournamentId, tournamentSlug: t.tournamentSlug, name: t.teamName }));
+});
+
+/**
+ * Equipo con el que el visitante está "adentro". Si se pasa el torneo, prioriza el equipo
+ * de ese torneo (un jugador puede tener equipos en varios torneos).
+ */
+export const getTeamSession = cache(async (tournamentId?: string): Promise<TeamSession | null> => {
+  const byCode = await getCodeTeamSession();
+  if (byCode && (!tournamentId || byCode.tournamentId === tournamentId)) return byCode;
+  const mine = await getPlayerTeamSessions();
+  if (tournamentId) return mine.find((t) => t.tournamentId === tournamentId) ?? byCode ?? null;
+  return byCode ?? mine[0] ?? null;
+});
+
 export type RoomAccess =
   | { kind: "none" }
   | { kind: "staff"; name: string; userId: string }
-  | { kind: "team"; slot: "A" | "B"; teamId: string; name: string };
+  | { kind: "team"; slot: "A" | "B"; teamId: string; name: string; playerName?: string };
 
 /** Quién puede ver la sala de una serie: el staff o los dos equipos que la juegan. */
 export async function getRoomAccess(series: { teamA: unknown; teamB: unknown }): Promise<RoomAccess> {
   const user = await getCurrentUser();
   if (user) return { kind: "staff", name: user.name, userId: user.id };
-  const team = await getTeamSession();
-  if (!team) return { kind: "none" };
-  if (series.teamA && String(series.teamA) === team.teamId) return { kind: "team", slot: "A", teamId: team.teamId, name: team.name };
-  if (series.teamB && String(series.teamB) === team.teamId) return { kind: "team", slot: "B", teamId: team.teamId, name: team.name };
+  const a = series.teamA ? String(series.teamA) : null;
+  const b = series.teamB ? String(series.teamB) : null;
+  const player = await getCurrentPlayer();
+  const candidates = [await getCodeTeamSession(), ...(await getPlayerTeamSessions())].filter(Boolean) as TeamSession[];
+  for (const team of candidates) {
+    const slot = team.teamId === a ? "A" : team.teamId === b ? "B" : null;
+    if (slot) return { kind: "team", slot, teamId: team.teamId, name: team.name, playerName: player?.displayName };
+  }
   return { kind: "none" };
 }
 

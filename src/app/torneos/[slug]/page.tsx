@@ -21,7 +21,7 @@ export default async function TournamentHome({ params }: { params: Promise<{ slu
     .sort((a, b) => (a.scheduledAt ?? "9").localeCompare(b.scheduledAt ?? "9") || a.number - b.number)
     .slice(0, 4);
   const active = teams.filter((t) => t.competitionStatus === "active").length;
-  const session = await getTeamSession();
+  const session = await getTeamSession(tournament.id);
   const myTeam = session?.tournamentId === tournament.id ? teams.find((t) => t.id === session.teamId) : undefined;
   const playing = tournament.status === "live" || tournament.status === "registration_closed";
 

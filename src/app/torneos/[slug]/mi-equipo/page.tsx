@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { MyTeamPanel } from "@/components/my-team";
+import { GoogleButton } from "@/components/google-button";
 import { TeamCodeLogin } from "@/components/team-code-login";
+import { getCurrentPlayer } from "@/lib/player-session";
 import { getTeamSession } from "@/lib/team-session";
 import { teamLoginAction } from "../../actions";
 import { loadTournament } from "../data";
@@ -12,7 +14,7 @@ export const metadata: Metadata = { title: "Mi equipo" };
 export default async function MyTeamPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const { tournament, teams, series } = await loadTournament(slug);
-  const session = await getTeamSession();
+  const session = await getTeamSession(tournament.id);
   const team = session?.tournamentId === tournament.id ? teams.find((t) => t.id === session.teamId) : undefined;
 
   if (team) {
@@ -23,8 +25,22 @@ export default async function MyTeamPage({ params }: { params: Promise<{ slug: s
     );
   }
 
+  const player = await getCurrentPlayer();
   return (
     <div className="mx-auto max-w-md space-y-4">
+      {player ? (
+        <p className="card border-l-4 !border-l-brand px-4 py-3 text-sm">
+          Hola <strong>{player.displayName}</strong>: tu cuenta todavía no está ligada a un equipo de este torneo. Escribe el
+          código una sola vez y desde ahí entras directo.
+        </p>
+      ) : (
+        <div className="card space-y-3 p-4">
+          <p className="title-ink text-xl leading-tight">Entra con tu cuenta</p>
+          <p className="text-sm text-muted">Si inscribiste tu equipo con Google o pusiste tu tag en tu perfil, entras directo a tu partida.</p>
+          <GoogleButton next={`/torneos/${slug}/mi-equipo`} className="w-full" />
+          <p className="font-display text-center text-xs uppercase tracking-[0.2em] text-muted">o con el código</p>
+        </div>
+      )}
       <TeamCodeLogin
         action={teamLoginAction}
         slug={slug}
