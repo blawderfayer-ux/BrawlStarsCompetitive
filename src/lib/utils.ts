@@ -83,3 +83,12 @@ export function bestOfLabel(defaultBestOf: number, byRound: number[]) {
   const steps = list.filter((n, i) => i === 0 || n !== list[i - 1]);
   return steps.map((n) => `BO${n}`).join(" → ");
 }
+
+/**
+ * Aviso destacado del torneo: la línea de la descripción que empieza con "Nota:" o "Aviso:".
+ * Se muestra bajo la cabecera del torneo y en su tarjeta.
+ */
+export function noteFromDescription(description: string | null | undefined) {
+  const line = (description ?? "").split("\n").find((l) => /^\s*(nota|aviso)\s*:/i.test(l));
+  return line ? line.replace(/^\s*(nota|aviso)\s*:\s*/i, "").trim() || null : null;
+}
