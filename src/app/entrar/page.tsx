@@ -58,7 +58,10 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           {!googleConfigured() ? (
             <p className="mt-3 text-xs text-muted">(Falta configurar GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET en el servidor.)</p>
           ) : null}
-          <p className="mt-4 text-xs text-muted">Solo usamos tu nombre, correo y foto de Google. No publicamos tu correo.</p>
+          <p className="mt-4 text-xs text-muted">Solo usamos tu nombre, correo y foto de Google. No publicamos tu correo.{" "}
+            <a href="/privacidad" className="underline">
+              Política de privacidad
+            </a></p>
         </div>
       </Container>
     </section>

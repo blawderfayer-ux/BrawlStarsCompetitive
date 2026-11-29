@@ -123,6 +123,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 <Link href={player ? "/perfil" : "/entrar"} className="hover:text-paper">{player ? "Mi perfil" : "Entrar"}</Link>
                 <Link href="/escuadra" className="hover:text-paper">Mi escuadra</Link>
                 <Link href="/admin" className="hover:text-paper">Organizadores</Link>
+                <Link href="/privacidad" className="hover:text-paper">Privacidad</Link>
               </nav>
             </div>
             <p className="mt-10 border-t border-line pt-4 text-xs text-muted">
