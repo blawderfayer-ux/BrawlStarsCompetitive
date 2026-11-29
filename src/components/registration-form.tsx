@@ -17,7 +17,7 @@ export interface RegistrationDefaults {
 }
 
 /** Reduce el logo a 256×256 WEBP en el celular antes de subirlo (rápido y liviano). */
-async function shrinkImage(file: File): Promise<File> {
+export async function shrinkImage(file: File): Promise<File> {
   const bitmap = await createImageBitmap(file);
   const size = 256;
   const canvas = document.createElement("canvas");
@@ -124,6 +124,7 @@ export function RegistrationForm({
   submitLabel = "Enviar inscripción",
   onSuccess,
   admin = false,
+  captainDefaults,
 }: {
   action: (prev: ActionResult | null, form: FormData) => Promise<ActionResult>;
   hidden: Record<string, string>;
@@ -133,6 +134,8 @@ export function RegistrationForm({
   onSuccess?: (result: ActionResult) => React.ReactNode;
   /** Desde el panel: jugadores 2..n y contacto opcionales (equipos incompletos o importados). */
   admin?: boolean;
+  /** Jugador logueado con Google: su apodo y tag precargan al capitán. */
+  captainDefaults?: { name: string; tag: string };
 }) {
   const [logoFile, setLogoFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(defaults?.logoUrl ?? null);
@@ -150,7 +153,9 @@ export function RegistrationForm({
 
   if (state?.ok && onSuccess) return <>{onSuccess(state)}</>;
 
-  const captain = defaults?.members.find((m) => m.role === "captain");
+  const captain =
+    defaults?.members.find((m) => m.role === "captain") ??
+    (captainDefaults ? ({ name: captainDefaults.name, tag: captainDefaults.tag, role: "captain", ficct: null } as unknown as MemberView) : undefined);
   const players = defaults?.members.filter((m) => m.role === "player") ?? [];
   const sub = defaults?.members.find((m) => m.role === "sub");
 

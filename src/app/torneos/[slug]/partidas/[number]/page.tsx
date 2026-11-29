@@ -24,7 +24,7 @@ export default async function MatchPage({ params }: { params: Promise<{ slug: st
   // Sala privada: solo cuando los dos equipos están definidos.
   const hasRoom = !!(s.teamA && s.teamB) && s.status !== "cancelled";
   const access = hasRoom ? await getRoomAccess({ teamA: s.teamA?.id, teamB: s.teamB?.id }) : { kind: "none" as const };
-  const session = hasRoom && access.kind === "none" ? await getTeamSession() : null;
+  const session = hasRoom && access.kind === "none" ? await getTeamSession(tournament.id) : null;
   const otherTeam = session?.tournamentId === tournament.id ? session : null;
   const current = s.games.find((g) => g.status === "pending");
   const gameLabel = current ? `${current.mode?.name ?? "Modo"} · ${current.map?.name ?? "Mapa por definir"}` : "";

@@ -226,6 +226,8 @@ export interface TeamDoc {
   editTokenHash: string;
   /** Código corto que el capitán usa para entrar a la sala de su partida. */
   accessCode: string;
+  /** Cuentas de jugador (login con Google) que entran directo como este equipo. */
+  linkedPlayers: Types.ObjectId[];
   ipHash: string;
   createdAt: Date;
   updatedAt: Date;
@@ -248,6 +250,7 @@ const teamSchema = defineSchema<TeamDoc>(
     idsChecked: { type: Boolean, default: false },
     editTokenHash: { type: String, required: true, index: true },
     accessCode: { type: String, default: "" },
+    linkedPlayers: { type: [{ type: ObjectId, ref: "Player" }], default: [], index: true },
     ipHash: { type: String, default: "" },
   },
   { timestamps: true },
@@ -469,3 +472,91 @@ const chatMessageSchema = defineSchema<ChatMessageDoc>({
 });
 chatMessageSchema.index({ series: 1, createdAt: 1 });
 export const ChatMessage = getModel<ChatMessageDoc>("ChatMessage", chatMessageSchema);
+
+/* ─────────────────────────── Jugadores (login con Google) ─────────────────────────── */
+
+export interface PlayerDoc {
+  _id: Types.ObjectId;
+  /** "sub" de Google: identifica la cuenta aunque cambie el correo. */
+  googleSub: string;
+  email: string;
+  googleName: string;
+  picture: string;
+  /** Apodo competitivo que el jugador elige (lo que se ve en el chat y en su perfil). */
+  displayName: string;
+  /** Tag de Brawl Stars (#XXXX). Sirve para encontrar sus equipos automáticamente. */
+  brawlTag: string;
+  bio: string;
+  /** false hasta que el jugador revisa su perfil la primera vez. */
+  profileDone: boolean;
+  lastLoginAt: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const playerSchema = defineSchema<PlayerDoc>(
+  {
+    googleSub: { type: String, required: true, unique: true },
+    email: { type: String, required: true, lowercase: true, trim: true, index: true },
+    googleName: { type: String, default: "", trim: true },
+    picture: { type: String, default: "" },
+    displayName: { type: String, required: true, trim: true },
+    brawlTag: { type: String, default: "", uppercase: true, trim: true, index: true },
+    bio: { type: String, default: "", trim: true },
+    profileDone: { type: Boolean, default: false },
+    lastLoginAt: { type: Date, default: Date.now },
+  },
+  { timestamps: true },
+);
+export const Player = getModel<PlayerDoc>("Player", playerSchema);
+
+/* ─────────────────────────── Escuadras (equipo fijo de jugadores con cuenta) ─────────────────────────── */
+
+export const SQUAD_ROLES = ["captain", "player", "sub"] as const;
+export type SquadRole = (typeof SQUAD_ROLES)[number];
+/** 3 titulares (contando al capitán) + 1 suplente. */
+export const SQUAD_MAX = 4;
+
+export interface SquadMember {
+  player: Types.ObjectId;
+  role: SquadRole;
+  joinedAt: Date;
+}
+
+export interface SquadDoc {
+  _id: Types.ObjectId;
+  name: string;
+  color: string;
+  owner: Types.ObjectId;
+  members: SquadMember[];
+  /** Código del link de invitación (/unirse/CODIGO). */
+  inviteCode: string;
+  logo: { data: Buffer; contentType: string } | null;
+  hasLogo: boolean;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+const squadMemberSchema = defineSchema<SquadMember>(
+  {
+    player: { type: ObjectId, ref: "Player", required: true },
+    role: { type: String, enum: SQUAD_ROLES, default: "player" },
+    joinedAt: { type: Date, default: Date.now },
+  },
+  { _id: false },
+);
+
+const squadSchema = defineSchema<SquadDoc>(
+  {
+    name: { type: String, required: true, trim: true },
+    color: { type: String, default: "#d3122f" },
+    owner: { type: ObjectId, ref: "Player", required: true, index: true },
+    members: { type: [squadMemberSchema], default: [] },
+    inviteCode: { type: String, required: true, unique: true },
+    logo: { type: { data: Buffer, contentType: String }, default: null },
+    hasLogo: { type: Boolean, default: false },
+  },
+  { timestamps: true },
+);
+squadSchema.index({ "members.player": 1 });
+export const Squad = getModel<SquadDoc>("Squad", squadSchema);

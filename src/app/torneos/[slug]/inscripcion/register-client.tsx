@@ -3,7 +3,7 @@
 import { Hourglass } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { RegistrationForm } from "@/components/registration-form";
+import { RegistrationForm, type RegistrationDefaults } from "@/components/registration-form";
 import { registerTeamAction } from "../../actions";
 
 function SuccessPanel({ token, slug }: { token: string; slug: string }) {
@@ -50,12 +50,26 @@ function SuccessPanel({ token, slug }: { token: string; slug: string }) {
   );
 }
 
-export function RegisterClient({ slug, teamSize }: { slug: string; teamSize: number }) {
+export function RegisterClient({
+  slug,
+  teamSize,
+  captainDefaults,
+  defaults,
+  squadId,
+}: {
+  slug: string;
+  teamSize: number;
+  captainDefaults?: { name: string; tag: string };
+  defaults?: RegistrationDefaults;
+  squadId?: string;
+}) {
   return (
     <RegistrationForm
       action={registerTeamAction}
-      hidden={{ tournamentSlug: slug }}
+      hidden={squadId ? { tournamentSlug: slug, squadId } : { tournamentSlug: slug }}
       teamSize={teamSize}
+      captainDefaults={captainDefaults}
+      defaults={defaults}
       onSuccess={(r) =>
         r.ok ? <SuccessPanel token={(r.data as { token: string }).token} slug={slug} /> : null
       }
