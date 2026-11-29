@@ -52,7 +52,7 @@ function toTeamView(t: TeamDoc, record?: { wins: number; losses: number }): Team
     id: String(t._id),
     slug: t.slug,
     name: t.name,
-    color: t.color ?? "#3b82f6",
+    color: t.color ?? "#d3122f",
     hasLogo: !!t.hasLogo,
     logoUrl: t.hasLogo ? `/api/logos/${t._id}?v=${new Date(t.updatedAt ?? 0).getTime()}` : null,
     members: (t.members ?? []).map((m) => ({

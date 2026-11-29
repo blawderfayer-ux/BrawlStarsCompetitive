@@ -68,12 +68,12 @@ export function ActionForm({
       <form ref={ref} onSubmit={onSubmit} className={className}>
         {children}
         {state && !state.ok ? (
-          <p role="alert" className="mt-2 rounded-lg bg-red-500/15 px-3 py-2 text-sm font-bold text-red-300">
+          <p role="alert" className="mt-2 rounded-[3px] bg-red-500/15 px-3 py-2 text-sm font-bold text-red-300">
             {state.error}
           </p>
         ) : null}
         {state?.ok && state.message && showSuccess ? (
-          <p role="status" className="mt-2 rounded-lg bg-emerald-500/15 px-3 py-2 text-sm font-bold text-emerald-300">
+          <p role="status" className="mt-2 rounded-[3px] bg-emerald-500/15 px-3 py-2 text-sm font-bold text-[#7fd9ad]">
             {state.message}
           </p>
         ) : null}

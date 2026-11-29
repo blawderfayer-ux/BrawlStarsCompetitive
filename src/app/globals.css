@@ -1,26 +1,36 @@
 @import "tailwindcss";
 
 /*
- * Estética de sitio de esports (tipo transmisión / Liquipedia): fondo oscuro, superficies planas
- * con bordes finos, tipografía condensada en mayúsculas y amarillo Brawl como acento.
- * Azul vs rojo se mantiene para los lados de cada partida.
+ * FICCT SANS FRONTIERS · sistema visual "tinta y papel"
+ * ---------------------------------------------------------------
+ * Sale de los afiches del partido hechos en GIMP: tinta negra, papel
+ * crudo y rojo del partido. Nada de degradados de neón ni vidrio: bordes
+ * duros, sombras desplazadas sin desenfoque (como un sticker impreso),
+ * cortes en diagonal y una cuadrícula de plano de fondo.
+ *
+ * Las superficies claras (.paper) redefinen las variables, así que los
+ * componentes que usan text-text / text-muted / border-line funcionan
+ * igual sobre tinta o sobre papel.
  */
 :root {
-  --bg: #07090f;
-  --bg-soft: #0c1018;
-  --card: #111622;
-  --card-hi: #182031;
-  --line: #222b3d;
-  --ink: #05070c;
-  --text: #f3f5fa;
-  --muted: #8f9bb3;
-  --brand: #ffcd1c;
-  --brand-ink: #141000;
-  --blue: #3b82f6;
-  --red: #f43f5e;
-  --accent: #3b82f6;
-  --live: #f43f5e;
-  --ok: #22c55e;
+  --bg: #0c0c0c;
+  --bg-soft: #121212;
+  --card: #161616;
+  --card-hi: #1f1f1f;
+  --line: #2b2b2b;
+  --ink: #050505;
+  --text: #f3f1ec;
+  --muted: #9d978d;
+  --brand: #d3122f;
+  --brand-ink: #ffffff;
+  --blue: #5d5d5d; /* lado A: "negro" */
+  --red: #d3122f; /* lado B: rojo */
+  --accent: #d3122f;
+  --live: #ff2b45;
+  --ok: #3aa676;
+  --paper: #f3f1ec;
+  --paper-ink: #0c0c0c;
+  --shadow-hard: 4px 4px 0 0;
 }
 
 @theme inline {
@@ -39,6 +49,8 @@
   --color-accent: var(--accent);
   --color-live: var(--live);
   --color-ok: var(--ok);
+  --color-paper: var(--paper);
+  --color-paper-ink: var(--paper-ink);
   --font-sans: var(--font-body), system-ui, sans-serif;
 }
 
@@ -56,153 +68,241 @@ body {
   color: var(--text);
   min-height: 100dvh;
   background-color: var(--bg);
-  background-image: radial-gradient(1000px 480px at 50% -200px, #ffcd1c14, transparent 70%);
-  background-attachment: fixed;
+  /* cuadrícula de plano, igual que en los afiches */
+  background-image:
+    linear-gradient(to right, #ffffff07 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff07 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+::selection {
+  background: var(--brand);
+  color: #fff;
 }
 
 @layer components {
-.font-display {
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-}
+  .font-display {
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
 
-/* Títulos: condensados y en negrita (antes llevaban contorno de "sticker") */
-.title-ink {
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0;
-}
+  /* Titulares tipo sticker: Lilita, contorno de tinta y sombra roja desplazada */
+  .title-ink {
+    font-family: var(--font-title), var(--font-display), system-ui, sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.005em;
+  }
+  .title-sticker {
+    font-family: var(--font-title), var(--font-display), system-ui, sans-serif;
+    font-weight: 400;
+    color: var(--paper);
+    -webkit-text-stroke: 0.09em var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0.06em 0.08em 0 var(--brand);
+  }
 
-/* Textura sutil para superponer sobre imágenes */
-.halftone {
-  background-image: linear-gradient(180deg, transparent, #00000033);
-}
+  /* Superficie de papel (afiche) */
+  .paper {
+    --text: #0c0c0c;
+    --muted: #5f5a52;
+    --line: #d8d3c9;
+    --card: #ffffff;
+    --card-hi: #f7f5f0;
+    color: var(--text);
+    background-color: var(--paper);
+    background-image:
+      linear-gradient(to right, #0000000a 1px, transparent 1px),
+      linear-gradient(to bottom, #0000000a 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
 
-/* ───────── Botones ───────── */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 46px;
-  padding: 0.55rem 1.1rem;
-  border-radius: 8px;
-  border: 1px solid transparent;
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 1.05rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  transition: transform 0.06s ease, filter 0.15s ease, background-color 0.15s ease;
-  user-select: none;
-  cursor: pointer;
-}
-.btn:hover {
-  filter: brightness(1.08);
-}
-.btn:active {
-  transform: translateY(1px);
-}
-.btn:disabled,
-.btn[aria-disabled="true"] {
-  opacity: 0.55;
-  pointer-events: none;
-}
-.btn-primary {
-  background: var(--brand);
-  color: var(--brand-ink);
-}
-.btn-secondary {
-  background: var(--blue);
-  color: white;
-}
-.btn-ghost {
-  background: var(--card-hi);
-  border-color: var(--line);
-  color: var(--text);
-}
-.btn-danger {
-  background: var(--red);
-  color: white;
-}
-.btn-ok {
-  background: var(--ok);
-  color: #04170b;
-}
-.btn-sm {
-  min-height: 36px;
-  padding: 0.3rem 0.8rem;
-  border-radius: 7px;
-  font-size: 0.9rem;
-}
+  /* Rayos de cómic muy suaves (fondos de portada) */
+  .rays {
+    background-image: repeating-conic-gradient(from 0deg at 50% 38%, #00000006 0deg 6deg, transparent 6deg 12deg);
+  }
 
-/* ───────── Superficies ───────── */
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
+  /* Corte en diagonal en el borde inferior / superior */
+  .cut-bottom {
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+  }
+  .cut-top {
+    clip-path: polygon(0 28px, 100% 0, 100% 100%, 0 100%);
+  }
 
-/* Etiqueta inclinada (estilo gráfica de transmisión) */
-.tag-skew {
-  display: inline-block;
-  transform: skewX(-12deg);
-  background: var(--brand);
-  color: var(--brand-ink);
-  padding: 0.05rem 0.55rem;
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.tag-skew > * {
-  display: inline-block;
-  transform: skewX(12deg);
-}
+  .halftone {
+    background-image: radial-gradient(#00000055 1px, transparent 1.2px);
+    background-size: 5px 5px;
+  }
 
-/* Encabezado de sección tipo "overline" */
-.eyebrow {
-  font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.75rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+  /* ───────── Botones ───────── */
+  .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 46px;
+    padding: 0.55rem 1.2rem;
+    border-radius: 3px;
+    border: 2px solid var(--ink);
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-hard) var(--ink);
+    transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.15s ease, color 0.15s ease;
+    user-select: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 var(--ink);
+  }
+  .btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 0 var(--ink);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 3px;
+  }
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .btn-primary {
+    background: var(--brand);
+    color: var(--brand-ink);
+  }
+  .btn-secondary {
+    background: var(--paper);
+    color: var(--paper-ink);
+  }
+  .btn-ghost {
+    background: var(--card-hi);
+    border-color: var(--line);
+    color: var(--text);
+    box-shadow: none;
+  }
+  .btn-ghost:hover {
+    border-color: var(--text);
+    box-shadow: var(--shadow-hard) var(--brand);
+  }
+  .btn-ghost:active {
+    box-shadow: 1px 1px 0 0 var(--brand);
+  }
+  .btn-danger {
+    background: #8f0c20;
+    color: white;
+  }
+  .btn-ok {
+    background: var(--ok);
+    color: #04170b;
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0.3rem 0.85rem;
+    font-size: 0.9rem;
+    box-shadow: 3px 3px 0 0 var(--ink);
+  }
+  .btn-sm.btn-ghost {
+    box-shadow: none;
+  }
 
-.input {
-  width: 100%;
-  min-height: 48px;
-  padding: 0.6rem 0.9rem;
-  border-radius: 8px;
-  background: #0a0e16;
-  border: 1px solid var(--line);
-  color: var(--text);
-  font-size: 16px; /* evita el zoom automático de iOS */
-}
-.input:focus {
-  outline: 2px solid var(--brand);
-  outline-offset: 0;
-}
-textarea.input {
-  min-height: 120px;
-}
-.label {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-}
+  /* ───────── Superficies ───────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+  a.card,
+  .card-hover {
+    transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.1s ease;
+  }
+  a.card:hover,
+  .card-hover:hover {
+    transform: translate(-2px, -2px);
+    border-color: var(--text);
+    box-shadow: var(--shadow-hard) var(--brand);
+  }
 
+  /* Ficha con esquina cortada (estilo boleto) */
+  .ticket {
+    clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+  }
+
+  /* Etiqueta inclinada roja con remate negro, como en los afiches */
+  .tag-skew {
+    display: inline-block;
+    transform: skewX(-14deg);
+    background: var(--ink);
+    color: #fff;
+    padding: 0.1rem 0.65rem 0.1rem 0.6rem;
+    border-left: 7px solid var(--brand);
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .tag-skew > * {
+    display: inline-block;
+    transform: skewX(14deg);
+  }
+
+  /* Encabezado de sección tipo "overline" */
+  .eyebrow {
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .input {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.6rem 0.9rem;
+    border-radius: 3px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 16px; /* evita el zoom automático de iOS */
+  }
+  .paper .input {
+    background: #fff;
+  }
+  .input:focus {
+    outline: 2px solid var(--brand);
+    outline-offset: 0;
+    border-color: var(--brand);
+  }
+  textarea.input {
+    min-height: 120px;
+  }
+  .label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-display), var(--font-body), system-ui, sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+  }
 }
 
 @keyframes pulse-live {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
 }
 .live-dot {
   display: inline-block;
@@ -210,21 +310,33 @@ textarea.input {
   height: 10px;
   border-radius: 999px;
   background: var(--live);
-  box-shadow: 0 0 0 3px #f43f5e33;
+  box-shadow: 0 0 0 3px #ff2b4533;
   animation: pulse-live 1.2s ease-in-out infinite;
 }
 
 @keyframes toast-in {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 .toast {
   animation: toast-in 0.25s ease-out;
 }
 
 @keyframes pop-in {
-  from { transform: scale(0.97); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from {
+    transform: scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 .pop-in {
   animation: pop-in 0.2s ease-out;
@@ -238,7 +350,9 @@ textarea.input {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
   }

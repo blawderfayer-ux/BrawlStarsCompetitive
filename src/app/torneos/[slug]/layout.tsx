@@ -58,7 +58,7 @@ export default async function TournamentLayout({
             className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_8%] sm:object-[50%_18%]"
           />
         ) : (
-          <Image src="/img/banner.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[50%_35%] opacity-60" />
+          <Image src="/img/arena-panel.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[50%_45%] opacity-45" />
         )}
         <div
           className={
@@ -73,7 +73,7 @@ export default async function TournamentLayout({
             <StatusBadge map={TOURNAMENT_STATUS} value={tournament.status} />
             <span className="eyebrow !text-white/80">Brawl Stars · 3v3 · Eliminación directa</span>
           </div>
-          <h1 className="title-ink mt-2 text-4xl uppercase leading-[0.95] text-white sm:text-6xl">{tournament.name}</h1>
+          <h1 className="title-sticker mt-3 text-[40px] uppercase leading-[0.95] sm:text-6xl">{tournament.name}</h1>
           {tournament.status === "registration_open" ? (
             <Link href={`/torneos/${slug}/inscripcion`} className="btn btn-primary mt-4 w-full sm:w-auto">
               Inscribir mi equipo
@@ -82,20 +82,20 @@ export default async function TournamentLayout({
         </Container>
       </section>
 
-      <div className="border-b border-line bg-bg-soft">
+      <div className="border-b-2 border-brand bg-ink">
         <Container>
           <dl className="no-scrollbar -mx-4 flex overflow-x-auto px-4">
             {facts.map((f) => (
               <div key={f.label} className="shrink-0 border-r border-line py-2.5 pr-4 pl-4 first:pl-0 last:border-r-0">
                 <dt className="eyebrow !text-[10px]">{f.label}</dt>
-                <dd className={`font-display text-base leading-tight whitespace-nowrap ${f.accent ? "text-brand" : ""}`}>{f.value}</dd>
+                <dd className={`font-display text-base leading-tight whitespace-nowrap ${f.accent ? "text-brand" : "text-paper"}`}>{f.value}</dd>
               </div>
             ))}
           </dl>
         </Container>
       </div>
 
-      <div className="sticky top-14 z-20 border-b border-line bg-bg/90 backdrop-blur">
+      <div className="sticky top-14 z-20 border-b border-line bg-bg/95 backdrop-blur-sm">
         <Container>
           <TournamentNav slug={slug} />
         </Container>

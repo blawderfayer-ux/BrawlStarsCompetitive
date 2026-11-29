@@ -94,7 +94,7 @@ export default async function TeamPage({ params }: { params: Promise<{ slug: str
                 <li key={s.id}>
                   <div className="mb-1 flex items-center justify-between px-1 text-sm font-extrabold">
                     <span>{s.roundName}</span>
-                    <span className={won ? "text-emerald-300" : "text-red-300"}>{won ? "Victoria" : "Derrota"}</span>
+                    <span className={won ? "text-[#7fd9ad]" : "text-red-300"}>{won ? "Victoria" : "Derrota"}</span>
                   </div>
                   <SeriesCard series={s} href={`/torneos/${slug}/partidas/${s.number}`} highlightTeamId={team.id} compact />
                 </li>

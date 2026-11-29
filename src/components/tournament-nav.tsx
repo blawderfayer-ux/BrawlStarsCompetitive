@@ -30,8 +30,8 @@ export function TournamentNav({ slug }: { slug: string }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "font-display flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-3 text-[15px] uppercase tracking-wide transition-colors",
-              active ? "border-brand text-text" : "border-transparent text-muted hover:text-text",
+              "font-display flex shrink-0 items-center gap-1.5 border-b-[3px] px-3 py-3 text-[15px] uppercase tracking-wider transition-colors",
+              active ? "border-brand bg-white/[0.03] text-text" : "border-transparent text-muted hover:text-text",
               t.href === "/mi-equipo" && !active && "text-brand/90",
             )}
           >

@@ -20,7 +20,7 @@ const memberSchema = z.object({
 
 export const registrationSchema = z.object({
   teamName: z.string().trim().min(2, "El nombre del equipo es muy corto").max(32, "Máximo 32 caracteres"),
-  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#3b82f6"),
+  color: z.string().regex(/^#[0-9a-fA-F]{6}$/).default("#d3122f"),
   captainContact: z.string().trim().min(5, "Deja un contacto (WhatsApp, Discord…)").max(80),
   captain: memberSchema,
   players: z.array(memberSchema),
@@ -325,7 +325,7 @@ export async function importedTeamFields(
   };
 }
 
-const TEAM_COLORS = ["#3b82f6", "#ef4444", "#22c55e", "#eab308", "#a855f7", "#f97316", "#06b6d4", "#ec4899"];
+const TEAM_COLORS = ["#d3122f", "#4a4a4a", "#8f0c20", "#6e6a63", "#b8364b", "#2f2f2f", "#a10f27", "#57534d"];
 
 /** Control del día del torneo: pagó la entrada / mostró los carnets. */
 export async function setTeamCheck(teamId: string, field: "paid" | "idsChecked", value: boolean) {

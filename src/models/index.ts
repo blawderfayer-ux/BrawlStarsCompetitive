@@ -236,7 +236,7 @@ const teamSchema = defineSchema<TeamDoc>(
     tournament: { type: ObjectId, ref: "Tournament", required: true, index: true },
     name: { type: String, required: true, trim: true },
     slug: { type: String, required: true },
-    color: { type: String, default: "#3b82f6" },
+    color: { type: String, default: "#d3122f" },
     hasLogo: { type: Boolean, default: false },
     captainContact: { type: String, default: "" },
     members: { type: [memberSchema], default: [] },

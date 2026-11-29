@@ -31,7 +31,7 @@ function MiniTeam({
 }) {
   return (
     <div className={cn("flex h-[30px] items-center gap-2 px-2", lost && "opacity-45")}>
-      <TeamLogo team={team} size={20} className="!rounded-md" />
+      <TeamLogo team={team} size={20} className="!rounded-[3px]" />
       <span className={cn("min-w-0 flex-1 truncate text-[13px] font-extrabold", !team && "font-bold text-muted", won && "text-brand")}>
         {team?.name ?? empty}
       </span>
@@ -46,7 +46,7 @@ function MiniSeries({ s, slug, highlight }: { s: SeriesView; slug: string; highl
   const content = (
     <div
       className={cn(
-        "flex h-full flex-col justify-center overflow-hidden rounded-lg border bg-card",
+        "flex h-full flex-col justify-center overflow-hidden rounded-[3px] border bg-card",
         s.status === "live" ? "border-live shadow-[0_0_16px_#f43f5e55]" : hit ? "border-brand" : "border-line",
         s.isBye && "border-dashed opacity-70",
       )}
@@ -169,14 +169,14 @@ export function BracketView({
         </div>
       ) : null}
 
-      <div className="mb-4 grid grid-cols-2 gap-2 rounded-xl bg-card p-1">
+      <div className="mb-4 grid grid-cols-2 gap-2 rounded-[4px] bg-card p-1">
         {(["rounds", "tree"] as const).map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => setMode(m)}
             className={cn(
-              "min-h-[42px] rounded-lg text-sm font-extrabold uppercase",
+              "min-h-[42px] rounded-[3px] text-sm font-extrabold uppercase",
               mode === m ? "bg-accent text-white" : "text-muted",
             )}
           >
@@ -198,7 +198,7 @@ export function BracketView({
                   type="button"
                   onClick={() => setRound(r)}
                   className={cn(
-                    "flex shrink-0 items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-extrabold uppercase",
+                    "flex shrink-0 items-center gap-1.5 rounded-[3px] border px-3.5 py-2 text-sm font-extrabold uppercase",
                     r === round ? "border-brand bg-brand/15 text-brand" : "border-line bg-card text-muted",
                   )}
                 >
@@ -220,8 +220,8 @@ export function BracketView({
                 {byes.map((s) => {
                   const team = s.winnerSlot === "A" ? s.teamA : s.teamB;
                   return (
-                    <span key={s.key} className="flex items-center gap-2 rounded-lg bg-card px-3 py-2 text-sm font-bold">
-                      <TeamLogo team={team} size={22} className="!rounded-md" />
+                    <span key={s.key} className="flex items-center gap-2 rounded-[3px] bg-card px-3 py-2 text-sm font-bold">
+                      <TeamLogo team={team} size={22} className="!rounded-[3px]" />
                       {team?.name}
                     </span>
                   );

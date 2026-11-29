@@ -15,7 +15,7 @@ export default async function LoginPage() {
   return (
     <Container className="max-w-sm py-12">
       <div className="card p-6">
-        <Image src="/img/skull.webp" alt="" width={64} height={64} className="mx-auto rounded-xl border border-line" />
+        <Image src="/img/emblema.webp" alt="" width={80} height={80} className="mx-auto h-20 w-20 object-contain" />
         <h1 className="font-display mt-2 text-center text-2xl">Panel de organización</h1>
         <p className="mb-5 text-center text-sm text-muted">Solo administradores y árbitros.</p>
         <ActionForm action={loginAction} className="space-y-4">

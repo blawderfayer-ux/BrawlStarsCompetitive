@@ -35,34 +35,52 @@ export default async function HomePage() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden border-b border-line">
-        <Image src="/img/banner.webp" alt="" fill priority sizes="100vw" className="-z-20 object-cover object-[50%_30%] opacity-50" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-bg via-bg/80 to-bg/30" aria-hidden />
-        <Container className="flex min-h-[360px] flex-col justify-end pt-20 pb-10 sm:min-h-[440px]">
-          <span className="tag-skew w-fit text-sm">
-            <span>Brawl Stars · 3v3 · UAGRM</span>
-          </span>
-          <h1 className="title-ink mt-4 text-5xl uppercase leading-[0.9] sm:text-7xl">
-            La escena competitiva
-            <br />
-            <span className="text-brand">de la UAGRM</span>
-          </h1>
-          <p className="mt-4 max-w-lg text-base text-text/85">
-            Torneos con bracket, bans y mapas oficiales, resultados en vivo y ranking histórico de equipos. Todo desde tu
-            celular.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-3">
-            {current ? (
-              <Link
-                href={current.status === "registration_open" ? `/torneos/${current.slug}/inscripcion` : `/torneos/${current.slug}`}
-                className="btn btn-primary"
-              >
-                {current.status === "registration_open" ? "Inscribir mi equipo" : current.status === "live" ? "Ver torneo en vivo" : "Ver torneo"}
+      <section className="paper cut-bottom relative isolate overflow-hidden pb-14 sm:pb-16">
+        <div className="rays absolute inset-0 -z-10" aria-hidden />
+        <Container className="grid items-center gap-8 pt-10 sm:pt-14 lg:grid-cols-[1.05fr_1fr] lg:gap-6">
+          <div>
+            <span className="tag-skew w-fit text-sm">
+              <span>Brawl Stars · 3v3 · UAGRM</span>
+            </span>
+            <h1 className="mt-5 uppercase leading-[0.88]">
+              <span className="title-ink block text-[clamp(34px,10.5vw,60px)] text-paper-ink">La escena</span>
+              <span className="title-sticker block text-[clamp(40px,12.6vw,84px)]">competitiva</span>
+              <span className="title-ink block text-[clamp(34px,10.5vw,60px)] text-brand">de la UAGRM</span>
+            </h1>
+            <p className="mt-5 max-w-md text-base text-muted">
+              Bracket, bans y mapas por partida, resultados en vivo y ranking histórico de equipos. Todo desde tu celular.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              {current ? (
+                <Link
+                  href={current.status === "registration_open" ? `/torneos/${current.slug}/inscripcion` : `/torneos/${current.slug}`}
+                  className="btn btn-primary"
+                >
+                  {current.status === "registration_open" ? "Inscribir mi equipo" : current.status === "live" ? "Ver torneo en vivo" : "Ver torneo"}
+                </Link>
+              ) : null}
+              <Link href="/ranking" className="btn btn-secondary">
+                Ranking
               </Link>
-            ) : null}
-            <Link href="/ranking" className="btn btn-ghost">
-              Ranking
-            </Link>
+            </div>
+          </div>
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <Image
+              src="/img/arena-panel.webp"
+              alt="Celular mostrando una partida 3 contra 3"
+              width={1600}
+              height={933}
+              priority
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className="h-auto w-full -rotate-2 drop-shadow-[8px_10px_0_rgba(0,0,0,0.18)]"
+            />
+            <Image
+              src="/img/emblema.webp"
+              alt="FICCT Sans Frontiers"
+              width={512}
+              height={512}
+              className="absolute -top-9 right-0 h-auto w-20 rotate-[8deg] drop-shadow-[4px_5px_0_rgba(0,0,0,0.25)] sm:w-28 lg:top-auto lg:right-auto lg:-bottom-6 lg:-left-8 lg:w-32 lg:rotate-[-10deg]"
+            />
           </div>
         </Container>
       </section>
@@ -178,14 +196,15 @@ export default async function HomePage() {
           <SectionTitle>¿Cómo funciona?</SectionTitle>
           <ol className="grid grid-cols-1 gap-3 sm:grid-cols-3">
             {HOW.map(([title, text], i) => (
-              <li key={title} className="card flex gap-3 p-4">
-                <span className="font-display flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-brand text-xl text-brand-ink">
-                  {i + 1}
+              <li key={title} className="card ticket relative overflow-hidden p-4 pt-3">
+                <span
+                  className="title-ink pointer-events-none block text-6xl leading-none text-transparent [-webkit-text-stroke:1.5px_var(--brand)]"
+                  aria-hidden
+                >
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <div>
-                  <p className="font-display text-lg uppercase leading-tight">{title}</p>
-                  <p className="mt-1 text-sm text-muted">{text}</p>
-                </div>
+                <p className="font-display mt-2 text-lg uppercase leading-tight">{title}</p>
+                <p className="mt-1 text-sm text-muted">{text}</p>
               </li>
             ))}
           </ol>
