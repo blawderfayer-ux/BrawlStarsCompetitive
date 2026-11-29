@@ -133,6 +133,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               </a>
               . Plataforma independiente de organización de torneos.
             </p>
+            <p className="font-display mt-3 flex flex-wrap items-center gap-x-2 text-xs uppercase tracking-[0.2em] text-muted">
+              <span>
+                Programado por{" "}
+                <a href="https://github.com/blawderfayer-ux" target="_blank" rel="noreferrer" className="text-paper underline decoration-brand decoration-2 underline-offset-4 hover:text-brand">
+                  Derek
+                </a>
+              </span>
+              <span aria-hidden className="text-brand">/</span>
+              <a href="https://github.com/blawderfayer-ux" target="_blank" rel="noreferrer" className="hover:text-paper">
+                github.com/blawderfayer-ux
+              </a>
+            </p>
           </div>
         </footer>
       </body>

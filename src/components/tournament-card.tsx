@@ -29,7 +29,7 @@ export function TournamentCard({ t, featured = false }: { t: TournamentView; fea
         <p className={cn("title-ink uppercase leading-[0.95]", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>{t.name}</p>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
           <span className={cn("inline-flex items-center gap-1.5", !t.startsAt && "font-semibold text-text")}>
-            <CalendarDays size={14} /> {t.startsAt ? formatDateTime(t.startsAt) : "Fecha por definir"}
+            <CalendarDays size={14} /> {t.startsAt ? formatDateTime(t.startsAt) : "Muy pronto · fecha por definir"}
           </span>
           <span className="inline-flex items-center gap-1.5">
             <Users size={14} /> {t.approvedTeams}/{t.maxTeams} · BO{t.defaultBestOf}

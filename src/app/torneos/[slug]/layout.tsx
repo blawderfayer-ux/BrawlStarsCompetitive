@@ -39,7 +39,7 @@ export default async function TournamentLayout({
   const { tournament } = await loadTournament(slug);
   const live = tournament.status === "live";
   const facts = [
-    { label: "Fecha", value: tournament.startsAt ? formatDateTime(tournament.startsAt) : "Por definir", accent: !tournament.startsAt },
+    { label: "Fecha", value: tournament.startsAt ? formatDateTime(tournament.startsAt) : "Muy pronto", accent: !tournament.startsAt },
     { label: "Formato", value: `${bestOfLabel(tournament.defaultBestOf, tournament.bestOfByRound)}${tournament.bansPerTeam ? ` · ${tournament.bansPerTeam} ban${tournament.bansPerTeam > 1 ? "s" : ""}` : ""}` },
     { label: "Equipos", value: `${tournament.approvedTeams}/${tournament.maxTeams}` },
     tournament.prize ? { label: "Premio", value: tournament.prize, accent: true } : null,
