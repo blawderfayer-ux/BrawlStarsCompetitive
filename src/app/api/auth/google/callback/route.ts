@@ -1,6 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { exchangeCode, OAUTH_COOKIE, publicOrigin } from "@/lib/google-oauth";
 import { createPlayerSession, safeNext } from "@/lib/player-session";
+import { createSession } from "@/lib/auth";
+import { ensureGoogleAdminUser, isGoogleAdmin } from "@/lib/services/google-staff";
 import { linkTeamsByTag, upsertGooglePlayer } from "@/lib/services/players";
 import { Player } from "@/models";
 
@@ -31,6 +33,15 @@ export async function GET(request: NextRequest) {
     await createPlayerSession(id);
     const player = await Player.findById(id, { brawlTag: 1 }).lean();
     if (player?.brawlTag) await linkTeamsByTag(id, player.brawlTag);
+    // Correos autorizados como organizadores: también abren la sesión del panel de admin.
+    if (isGoogleAdmin(identity.email)) {
+      await createSession(await ensureGoogleAdminUser(identity.email, identity.name));
+      if (saved.next?.startsWith("/admin")) {
+        const res = NextResponse.redirect(new URL(safeNext(saved.next, "/admin"), origin));
+        res.cookies.delete({ name: OAUTH_COOKIE, path: "/api/auth/google" });
+        return res;
+      }
+    }
     const next = isNew ? `/perfil?bienvenida=1&next=${encodeURIComponent(safeNext(saved.next, "/"))}` : safeNext(saved.next, "/perfil");
     const res = NextResponse.redirect(new URL(next, origin));
     res.cookies.delete({ name: OAUTH_COOKIE, path: "/api/auth/google" });
