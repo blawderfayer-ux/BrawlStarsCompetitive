@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { ActionForm, SubmitButton } from "@/components/action-form";
+import { GoogleButton } from "@/components/google-button";
+import { googleConfigured } from "@/lib/google-oauth";
 import { Container } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { loginAction } from "@/app/admin/actions";
@@ -18,6 +20,12 @@ export default async function LoginPage() {
         <Image src="/img/emblema.webp" alt="" width={80} height={80} className="mx-auto h-20 w-20 object-contain" />
         <h1 className="font-display mt-2 text-center text-2xl">Panel de organización</h1>
         <p className="mb-5 text-center text-sm text-muted">Solo administradores y árbitros.</p>
+        {googleConfigured() ? (
+          <>
+            <GoogleButton next="/admin" label="Entrar con Google" className="w-full" />
+            <p className="font-display my-4 text-center text-xs uppercase tracking-[0.2em] text-muted">o con correo y contraseña</p>
+          </>
+        ) : null}
         <ActionForm action={loginAction} className="space-y-4">
           <div>
             <label className="label" htmlFor="email">
