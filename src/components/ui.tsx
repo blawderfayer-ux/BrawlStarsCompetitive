@@ -20,7 +20,7 @@ export function StatusBadge({ map, value, className }: { map: BadgeMap; value: s
   return (
     <span
       className={cn(
-        "font-display inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] uppercase tracking-wider ring-1 ring-inset",
+        "font-display inline-flex items-center gap-1.5 whitespace-nowrap rounded-[2px] px-2 py-0.5 text-[11px] uppercase tracking-[0.12em] ring-1 ring-inset",
         b.className,
         className,
       )}
@@ -47,7 +47,7 @@ export function TeamLogo({
   className?: string;
 }) {
   const style = { width: size, height: size };
-  const base = "shrink-0 rounded-md";
+  const base = "shrink-0 rounded-[3px]";
   if (!team) {
     return (
       <span style={style} className={cn(base, "inline-flex items-center justify-center bg-bg-soft font-black text-muted", className)}>
@@ -104,7 +104,7 @@ export function ModeMapChip({
   return (
     <span className="inline-flex min-w-0 items-center gap-2.5">
       <span
-        className={cn(box, "inline-flex shrink-0 items-center justify-center rounded-md text-white")}
+        className={cn(box, "inline-flex shrink-0 items-center justify-center rounded-[3px] text-white")}
         style={{ backgroundColor: mode?.color ?? "#555" }}
       >
         <ModeIcon mode={mode} size={icon} />
@@ -123,9 +123,10 @@ export function ModeMapChip({
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-3 flex items-end justify-between gap-3 border-b border-line pb-2">
-      <h2 className="font-display flex items-center gap-2 text-xl uppercase tracking-wide">
-        <span className="inline-block h-4 w-1 rounded-sm bg-brand" aria-hidden />
+    <div className="relative mb-4 flex items-end justify-between gap-3 border-b border-line pb-2">
+      <span className="absolute -bottom-px left-0 h-[3px] w-14 bg-brand" aria-hidden />
+      <h2 className="title-ink flex items-center gap-2.5 text-[24px] uppercase leading-none sm:text-[26px]">
+        <span className="inline-block h-[0.8em] w-2.5 -skew-x-12 bg-brand" aria-hidden />
         {children}
       </h2>
       {action}
@@ -133,17 +134,11 @@ export function SectionTitle({ children, action }: { children: ReactNode; action
   );
 }
 
-export function EmptyState({ title, children, image = "/img/skull.webp" }: { title: string; children?: ReactNode; image?: string }) {
+export function EmptyState({ title, children, image = "/img/emblema.webp" }: { title: string; children?: ReactNode; image?: string }) {
   return (
-    <div className="card overflow-hidden p-6 text-center">
-      <Image
-        src={image}
-        alt=""
-        width={72}
-        height={72}
-        className="mx-auto h-14 w-14 rounded-lg object-cover opacity-80"
-      />
-      <p className="font-display mt-3 text-xl uppercase">{title}</p>
+    <div className="card overflow-hidden border-dashed p-7 text-center">
+      <Image src={image} alt="" width={96} height={96} className="mx-auto h-16 w-16 rotate-[-8deg] object-contain opacity-90" />
+      <p className="title-ink mt-3 text-2xl uppercase">{title}</p>
       {children ? <div className="mt-1 text-sm font-semibold text-muted">{children}</div> : null}
     </div>
   );

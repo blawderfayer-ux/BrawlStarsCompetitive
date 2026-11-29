@@ -40,7 +40,7 @@ export default async function ResultsPage({ params }: { params: Promise<{ slug: 
                     <span className={cn("min-w-0 flex-1 truncate text-right font-extrabold", s.winnerSlot === "A" ? "text-brand" : "text-muted")}>
                       {s.teamA?.name}
                     </span>
-                    <span className="font-display shrink-0 rounded-lg bg-bg-soft px-2 py-0.5 text-base">
+                    <span className="font-display shrink-0 rounded-[3px] bg-bg-soft px-2 py-0.5 text-base">
                       {s.walkover ? "W.O." : `${s.scoreA}-${s.scoreB}`}
                     </span>
                     <span className={cn("min-w-0 flex-1 truncate font-extrabold", s.winnerSlot === "B" ? "text-brand" : "text-muted")}>

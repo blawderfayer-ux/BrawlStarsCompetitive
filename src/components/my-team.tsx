@@ -122,7 +122,7 @@ export function MyTeamPanel({
               : "Si ganan, pasan solos a la siguiente ronda: vuelvan a esta página para ver su nueva partida.",
           ].map((text, i) => (
             <li key={i} className="flex gap-3">
-              <span className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-line bg-brand text-base text-brand-ink">
+              <span className="font-display flex h-7 w-7 shrink-0 items-center justify-center rounded-[3px] border border-line bg-brand text-base text-brand-ink">
                 {i + 1}
               </span>
               <span className="pt-0.5">{text}</span>

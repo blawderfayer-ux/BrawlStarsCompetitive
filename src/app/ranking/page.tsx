@@ -100,7 +100,7 @@ export default async function RankingPage() {
                       <td className="px-2 text-center font-display text-base whitespace-nowrap">
                         {r.seriesWon}-{r.seriesLost}
                       </td>
-                      <td className={cn("hidden px-2 text-center font-display text-base sm:table-cell", diff > 0 ? "text-emerald-300" : diff < 0 ? "text-rose-300" : "text-muted")}>
+                      <td className={cn("hidden px-2 text-center font-display text-base sm:table-cell", diff > 0 ? "text-[#7fd9ad]" : diff < 0 ? "text-[#ff6b7f]" : "text-muted")}>
                         {diff > 0 ? `+${diff}` : diff}
                       </td>
                       <td className="hidden pr-3 text-center text-muted sm:table-cell">{r.tournaments}</td>

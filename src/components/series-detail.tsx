@@ -17,12 +17,12 @@ export function GamesList({ series }: { series: SeriesView }) {
           <li
             key={g.number}
             className={cn(
-              "flex items-center gap-3 rounded-xl border border-line p-2.5",
+              "flex items-center gap-3 rounded-[4px] border border-line p-2.5",
               isCurrent && isLive ? "bg-red/10 ring-1 ring-live/50" : isCurrent ? "bg-brand/[0.07]" : "bg-card",
               g.status === "skipped" && "opacity-45",
             )}
           >
-            <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-lg border border-line bg-bg-soft">
+            <div className="flex h-12 w-12 shrink-0 flex-col items-center justify-center rounded-[3px] border border-line bg-bg-soft">
               <span className="font-display text-[9px] uppercase leading-none tracking-wider text-muted">Game</span>
               <span className="font-display text-2xl leading-none">{g.number}</span>
             </div>
@@ -32,7 +32,7 @@ export function GamesList({ series }: { series: SeriesView }) {
             <div className="font-display shrink-0 text-right text-xs uppercase tracking-wide">
               {g.status === "finished" && winner ? (
                 <span className="flex items-center gap-1.5 text-brand">
-                  <TeamLogo team={winner} size={24} className="!rounded-md" />
+                  <TeamLogo team={winner} size={24} className="!rounded-[3px]" />
                   <span className="max-w-[80px] truncate">{winner.name}</span>
                 </span>
               ) : g.status === "skipped" ? (
@@ -59,9 +59,9 @@ export function LiveSeriesHero({ series, slug }: { series: SeriesView; slug: str
   const game = currentGameOf(series);
   return (
     <Link href={`/torneos/${slug}/partidas/${series.number}`} className="card relative isolate block overflow-hidden ring-1 ring-live">
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#3b82f622,transparent_35%,transparent_65%,#f43f5e22)]" aria-hidden />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#ffffff14,transparent_35%,transparent_65%,#d3122f2e)]" aria-hidden />
       <div className="flex items-center justify-between gap-2 border-b border-line bg-bg-soft px-4 py-2">
-        <span className="font-display flex items-center gap-2 text-sm uppercase tracking-wider text-rose-300">
+        <span className="font-display flex items-center gap-2 text-sm uppercase tracking-wider text-[#ff6b7f]">
           <span className="live-dot" aria-hidden /> En vivo
         </span>
         <span className="font-display truncate text-sm uppercase tracking-wider text-muted">

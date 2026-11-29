@@ -219,7 +219,7 @@ export function MatchRoom({
           </p>
           <p className="mt-3 text-sm font-extrabold">¿Terminó el game? ¿Cómo les fue?</p>
           {myReport ? (
-            <p className="rounded-lg border border-line bg-card px-3 py-2 text-sm font-bold">
+            <p className="rounded-[3px] border border-line bg-card px-3 py-2 text-sm font-bold">
               Reportaste: ganó <span className="text-brand">{nameOf(myReport.winnerSlot)}</span>. Esperando al árbitro.
             </p>
           ) : null}
@@ -284,7 +284,7 @@ export function MatchRoom({
         {messages.map((m) => {
           if (m.authorType === "system") {
             return (
-              <p key={m.id} className="mx-auto max-w-[90%] rounded-lg bg-brand/15 px-3 py-1.5 text-center text-xs font-bold text-brand">
+              <p key={m.id} className="mx-auto max-w-[90%] rounded-[3px] bg-brand/15 px-3 py-1.5 text-center text-xs font-bold text-brand">
                 {m.text}
               </p>
             );
@@ -293,14 +293,14 @@ export function MatchRoom({
           const color = m.authorType === "staff" ? "bg-brand text-brand-ink" : m.teamId === teamA.id ? "bg-blue text-white" : "bg-red text-white";
           return (
             <div key={m.id} className={cn("flex", mine ? "justify-end" : "justify-start")}>
-              <div className={cn("max-w-[82%] rounded-xl border border-line px-3 py-2", color)}>
+              <div className={cn("max-w-[82%] rounded-[4px] border border-line px-3 py-2", color)}>
                 <p className="text-[11px] font-black uppercase opacity-80">
                   {m.authorName} · {formatTime(m.createdAt)}
                 </p>
                 {m.imageUrl ? (
                   <a href={m.imageUrl} target="_blank" rel="noreferrer">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={m.imageUrl} alt="Foto enviada" className="mt-1 max-h-64 rounded-lg border border-line" />
+                    <img src={m.imageUrl} alt="Foto enviada" className="mt-1 max-h-64 rounded-[3px] border border-line" />
                   </a>
                 ) : null}
                 {m.text ? (
@@ -394,7 +394,7 @@ function BansPanel({
       {both || me.kind === "staff" ? (
         <div className="mt-2 grid grid-cols-2 gap-2 text-sm">
           {(["A", "B"] as const).map((slot) => (
-            <div key={slot} className={cn("rounded-md border-l-[3px] bg-card px-2.5 py-1.5", slot === "A" ? "border-blue" : "border-red")}>
+            <div key={slot} className={cn("rounded-[3px] border-l-[3px] bg-card px-2.5 py-1.5", slot === "A" ? "border-blue" : "border-red")}>
               <p className="font-display truncate text-xs uppercase tracking-wide text-muted">{slot === "A" ? teamA.name : teamB.name}</p>
               <p className="font-semibold">{bans.revealed?.[slot] ? list(bans.revealed[slot]) : "Sin enviar"}</p>
             </div>
@@ -431,7 +431,7 @@ function BansPanel({
             <SubmitButton className="btn-primary btn-sm w-full" pendingText="Enviando…">
               Enviar bans
             </SubmitButton>
-            {state && !state.ok ? <p className="text-sm font-semibold text-rose-300">{state.error}</p> : null}
+            {state && !state.ok ? <p className="text-sm font-semibold text-[#ff6b7f]">{state.error}</p> : null}
           </form>
         </PendingProvider>
       ) : me.kind === "team" && !both ? (

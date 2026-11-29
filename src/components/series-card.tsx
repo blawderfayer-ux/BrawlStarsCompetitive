@@ -126,7 +126,7 @@ export function SeriesCard({
             <span />
           )}
           {series.scheduledAt && !series.winnerSlot ? (
-            <span className="font-display inline-flex items-center gap-1 rounded-md bg-card-hi px-2 py-1 text-sm">
+            <span className="font-display inline-flex items-center gap-1 rounded-[3px] bg-card-hi px-2 py-1 text-sm">
               <Clock size={13} /> {formatDateTime(series.scheduledAt)}
             </span>
           ) : null}

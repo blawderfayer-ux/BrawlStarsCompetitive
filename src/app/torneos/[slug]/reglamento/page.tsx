@@ -73,7 +73,7 @@ export default async function RulesPage({ params }: { params: Promise<{ slug: st
           {poolModes.map((mode) => (
             <div key={mode.id} className="card p-4">
               <div className="mb-2 flex items-center gap-2.5">
-                <span className="inline-flex h-9 w-9 items-center justify-center rounded-md text-white" style={{ backgroundColor: mode.color }}>
+                <span className="inline-flex h-9 w-9 items-center justify-center rounded-[3px] text-white" style={{ backgroundColor: mode.color }}>
                   <ModeIcon mode={mode} size={18} />
                 </span>
                 <span className="font-display text-xl uppercase" style={{ color: mode.color }}>

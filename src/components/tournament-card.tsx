@@ -12,21 +12,21 @@ export function TournamentCard({ t, featured = false }: { t: TournamentView; fea
       <div className={cn("relative isolate overflow-hidden border-b border-line", featured ? "h-44 sm:h-56" : "h-28")}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={t.posterUrl || "/img/banner.webp"}
+          src={t.posterUrl || "/img/arena-panel.webp"}
           alt=""
           loading="lazy"
           className={cn(
             "absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]",
-            t.posterUrl ? "object-[50%_12%]" : "object-[50%_35%] opacity-70",
+            t.posterUrl ? "object-[50%_12%]" : "object-[50%_45%] opacity-80",
           )}
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-card via-card/40 to-transparent" aria-hidden />
         <div className="absolute top-2.5 left-2.5">
-          <StatusBadge map={TOURNAMENT_STATUS} value={t.status} className="bg-bg/80 backdrop-blur" />
+          <StatusBadge map={TOURNAMENT_STATUS} value={t.status} className="shadow-[2px_2px_0_0_#000]" />
         </div>
       </div>
       <div className="p-4">
-        <p className={cn("font-display uppercase leading-tight", featured ? "text-3xl" : "text-xl")}>{t.name}</p>
+        <p className={cn("title-ink uppercase leading-[0.95]", featured ? "text-3xl sm:text-4xl" : "text-2xl")}>{t.name}</p>
         <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
           {t.startsAt ? (
             <span className="inline-flex items-center gap-1.5">

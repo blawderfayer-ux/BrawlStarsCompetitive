@@ -17,7 +17,7 @@ export function parseRegistrationForm(form: FormData, teamSize: number, admin = 
   const sub = member("sub");
   return (admin ? adminRegistrationSchema : registrationSchema).parse({
     teamName: str(form, "teamName"),
-    color: str(form, "color") || "#3b82f6",
+    color: str(form, "color") || "#d3122f",
     captainContact: str(form, "captainContact"),
     captain: member("captain"),
     players,

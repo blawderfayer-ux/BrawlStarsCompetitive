@@ -62,7 +62,7 @@ export function TeamCodeLogin({
           placeholder="Ej: K7M4QX"
           className="input text-center font-mono text-2xl uppercase tracking-[0.3em] placeholder:text-base placeholder:tracking-normal placeholder:normal-case placeholder:text-muted/50"
         />
-        {state && !state.ok ? <p className="rounded-lg bg-red/20 px-3 py-2 text-sm font-bold text-red-200">{state.error}</p> : null}
+        {state && !state.ok ? <p className="rounded-[3px] bg-red/20 px-3 py-2 text-sm font-bold text-red-200">{state.error}</p> : null}
         <SubmitButton className="btn-primary w-full" pendingText="Entrando…">
           Entrar
         </SubmitButton>
